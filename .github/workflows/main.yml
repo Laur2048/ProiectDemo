@@ -1,0 +1,23 @@
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Download the code
+      uses: actions/checkout@v4
+
+
+    - name: Setup python
+      uses: actions/setup-python@V5
+      with:
+        pytyhon-versions: "3.11"
+    - name: Install requirements.txt
+      run:
+        python -m pip --upgrade pip 
+        pip install -r requirements.txt
+    - name: Run test 
+      run: pytest
